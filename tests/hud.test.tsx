@@ -32,7 +32,7 @@ const SCROLL = { offset: 0, bodyRows: 12 }
 const SURFACES = ['terminal', 'desktop', 'vscode', 'mobile'] as const
 
 /** `panes` holds the ids of the open panes, the shown one last. */
-function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs') {
+function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs', usage = USAGE) {
   mock.clock(on, { now: NOW })
   mock.store(on)
   on('command.register', () => ({ value: { command: 'cc-glance' } }))
@@ -42,8 +42,8 @@ function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs') {
   on('session.usage', (_, e) => ({
     value:
       e.breakdown === 'summary'
-        ? { ...USAGE, context: { ...USAGE.context, breakdown: BREAKDOWN } }
-        : USAGE,
+        ? { ...usage, context: { ...usage.context, breakdown: BREAKDOWN } }
+        : usage,
   }))
   on('vcs.detect', (_, e) => {
     // Cut from the path as it came: Windows spells it with a drive and backslashes.
@@ -140,6 +140,17 @@ test('the line draws on every surface and each part toggles its own pane', async
   }
 })
 
+test('a resumed session keeps the limits in place until its first answer', async ($, on) => {
+  engine(on, [], undefined, { ...USAGE, rateLimits: [] })
+  await $.session.start({ cwd: '/', surface: 'vscode', isInteractive: true })
+  const ui = await $.ui.mount({ ...band(140), surface: 'vscode' })
+  expect(await ui.find({ type: 'Text', text: /^34%$/ })).toBeDefined()
+  for (const key of ['open-five_hour', 'open-weekly']) {
+    expect(await ui.find({ key })).toBeDefined()
+  }
+  await ui.unmount()
+})
+
 for (const bars of ['rings', 'segments', 'dots']) {
   test(`VS Code names the plugin above ${bars} at any width`, { options: { bars } }, async ($, on) => {
     engine(on)
@@ -210,6 +221,32 @@ test('the settings pane changes the settings', async ($, on) => {
       ['cc-glance.bars', 'dots'],
     ]),
   )
+})
+
+test('a setting is saved by the command line when /config has no row for it', async ($, on) => {
+  engine(on)
+  const runs: unknown[] = []
+  on('config.set', () => {
+    throw new Error('no /config row with key cc-glance.context')
+  })
+  on('settings.read', () => ({
+    value: { enabledPlugins: { 'other@cc-glance': true, 'cc-glance@market': true } },
+  }))
+  on('env.get', () => ({ value: '/bin/claude' }))
+  on('process.run', (_, e) => {
+    runs.push([e.argv, e.init?.stdin])
+    const whole = { isStdoutTruncated: false, isStderrTruncated: false }
+    return { value: { exitCode: 0, stdout: '', stderr: '', ...whole } }
+  })
+  const ui = await $.ui.mount({ ...pane, surface: 'vscode' })
+  await ui.press({ key: 'context' })
+  await ui.unmount()
+  expect(runs).toEqual([
+    [
+      ['/bin/claude', 'plugin', 'configure', 'cc-glance@market', '--values-stdin'],
+      '{"context":"false"}',
+    ],
+  ])
 })
 
 test('the limits draw on every surface', async ($, on) => {
