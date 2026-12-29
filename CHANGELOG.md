@@ -1,0 +1,18 @@
+# Changelog
+
+Notable changes to this project. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- A line above the prompt with the project, branch, context, and the 5-hour and
+  weekly limits, each limit with its pace and the time until it resets.
+- Details behind each part: what fills the context, and the reset times and pace
+  of the limits.
+- A settings pane, opened with `/cc-glance` or from the end of the line.
+- A link from the branch to its page on GitHub, outside the terminal.
+- A setting, off by default, that hides the plugin's label in VS Code.
+- Rings or two bar styles, and a switch for each part of the line.
