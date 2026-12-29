@@ -10,14 +10,12 @@
 
 <p>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/luhanghong/cc-glance"></a>
+  <a href="https://github.com/luhanghong/cc-glance/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/cc-glance"></a>
   <a href="https://github.com/luhanghong/cc-glance/actions/workflows/check.yml"><img alt="check" src="https://github.com/luhanghong/cc-glance/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/luhanghong/cc-glance/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/cc-glance"></a>
   <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white"></a>
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
-  <!-- Reserved badge: uncomment after the first release.
-  <a href="https://github.com/luhanghong/cc-glance/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/cc-glance"></a>
-  -->
 </p>
 
 <p>🌐 <b>English</b> | <a href="docs/i18n/README.zh-CN.md">简体中文</a></p>
