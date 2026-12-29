@@ -131,3 +131,13 @@ cc-glance 不发起网络请求。它的设置保存在 Claude Code 的 `setting
 - **许可证**：[MIT](../../LICENSE)
 - **行为准则**：[Contributor Covenant 3.0](../../CODE_OF_CONDUCT.md)
 - **安全**：请按 [SECURITY.md](../../SECURITY.md) 私下报告漏洞
+
+## ⭐ 星标历史
+
+<a href="https://www.star-history.com/#luhanghong/cc-glance&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date" width="600">
+  </picture>
+</a>

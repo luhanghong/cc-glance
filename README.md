@@ -166,3 +166,13 @@ change rules.
 - **License**: [MIT](LICENSE)
 - **Code of Conduct**: [Contributor Covenant 3.0](CODE_OF_CONDUCT.md)
 - **Security**: report vulnerabilities privately per [SECURITY.md](SECURITY.md)
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#luhanghong/cc-glance&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date" width="600">
+  </picture>
+</a>
