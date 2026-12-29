@@ -10,6 +10,7 @@ import type {
 } from 'claude-code'
 
 import type { ContextPart, Repo, Usage } from '../types'
+import { hideLabel, showLabel } from './label'
 import {
   count,
   duration,
@@ -158,6 +159,18 @@ async function change($: EngineInterface, key: keyof Settings, value: string | b
   if (deny !== undefined) $.ui.toast(`Setting not changed: ${deny}`)
 }
 
+/** Hides or shows the plugin's name in VS Code, as the setting says. */
+async function applyLabel($: EngineInterface, isHidden: boolean) {
+  try {
+    if (isHidden && (await $.env.get('CLAUDE_CODE_ENTRYPOINT')) !== 'claude-vscode') return
+    if (await (isHidden ? hideLabel($) : showLabel($))) {
+      $.ui.toast(`Label ${isHidden ? 'hidden' : 'shown'} once you reload the window.`)
+    }
+  } catch (error) {
+    $.ui.toast(`Label not changed: ${error instanceof Error ? error.message : error}`)
+  }
+}
+
 const clockTime = (ms: number, now: number) =>
   new Date(ms).toLocaleString('en-US', {
     ...(ms - now >= 12 * 3_600_000 && { weekday: 'short' }),
@@ -181,7 +194,14 @@ export const register: Register = (on, options) => {
     })
     await saveUsage($, await $.session.usage())
     await refreshRepo($)
+    await applyLabel($, settings.hide_label)
     return started
+  })
+
+  // Raised with this reason only when the plugin is turned off or uninstalled.
+  on('session.end', async ($, e, next) => {
+    if (e.reason === 'unload') await applyLabel($, false)
+    return next(e)
   })
 
   on('session.measure', async ($, e, next) => {
@@ -333,9 +353,9 @@ export const register: Register = (on, options) => {
         {control}
       </Box>
     )
-    const toggle = (key: Toggle) =>
+    const toggle = (key: Toggle | 'hide_label', label: string) =>
       row(
-        TOGGLES[key],
+        label,
         !settings[key],
         <Button
           key={key}
@@ -344,6 +364,7 @@ export const register: Register = (on, options) => {
           onPress={() => change($, key, !settings[key])}
         />,
       )
+    const named = (key: Toggle) => toggle(key, TOGGLES[key])
     const section = (title: string, ...rows: RenderNode[]) => (
       <Box flexDirection="column" width={SECTION_CELLS} flexShrink={0}>
         <Text bold>{title}</Text>
@@ -353,10 +374,10 @@ export const register: Register = (on, options) => {
     // Side by side where there is room, else one below the other.
     return (
       <Box flexWrap="wrap" columnGap={4} rowGap={1}>
-        {section('Repository', ...(['project', 'branch', 'unpushed'] as const).map(toggle))}
+        {section('Repository', ...(['project', 'branch', 'unpushed'] as const).map(named))}
         {section(
           'Usage',
-          ...(['context', 'five_hour', 'weekly', 'resets'] as const).map(toggle),
+          ...(['context', 'five_hour', 'weekly', 'resets'] as const).map(named),
           row(
             'Style',
             false,
@@ -374,6 +395,15 @@ export const register: Register = (on, options) => {
             </Box>,
           ),
         )}
+        {e.surface === 'vscode' &&
+          section(
+            'VS Code',
+            // Above its control, so that it is read before the press.
+            <Text dimColor>
+              Edits the installed Claude Code extension. Reload the window after a change.
+            </Text>,
+            toggle('hide_label', 'Hide plugin label'),
+          )}
       </Box>
     )
   })

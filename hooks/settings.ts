@@ -19,7 +19,7 @@ export const BAR_STYLES = {
 }
 
 export type BarStyle = keyof typeof BAR_STYLES
-export type Settings = Record<Toggle, boolean> & { bars: BarStyle }
+export type Settings = Record<Toggle, boolean> & { bars: BarStyle; hide_label: boolean }
 
 export function settingsFrom(options: PluginOptions): Settings {
   const toggles = Object.keys(TOGGLES).map(key => [key, options[key] !== false])
@@ -27,5 +27,7 @@ export function settingsFrom(options: PluginOptions): Settings {
     ...(Object.fromEntries(toggles) as Record<Toggle, boolean>),
     bars:
       options.bars === 'segments' || options.bars === 'dots' ? options.bars : 'rings',
+    // It edits files that are not the plugin's, so only a clear yes turns it on.
+    hide_label: options.hide_label === true,
   }
 }

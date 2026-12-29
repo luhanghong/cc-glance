@@ -69,6 +69,12 @@
       "title": "Reset times",
       "description": "Show the time until each limit resets",
       "default": true
+    },
+    "hide_label": {
+      "type": "boolean",
+      "title": "Hide the plugin label",
+      "description": "VS Code only: hide the line that names this plugin, by adding a rule to the style files of the Claude Code extension on this computer. Turning it off takes the rule out. Reload the window after a change",
+      "default": false
     }
   }
 }
