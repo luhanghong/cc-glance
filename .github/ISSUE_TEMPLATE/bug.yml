@@ -1,0 +1,42 @@
+name: Bug report
+description: Something on the line or in a pane is wrong, missing, or badly laid out.
+type: Bug
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Of cc-glance (or the commit) and of Claude Code or its VS Code extension.
+      placeholder: cc-glance 0.1.0, Claude Code 2.1.358
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - VS Code extension
+        - Desktop app
+        - Terminal
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system, and the terminal and its width when it happens there.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+      description: A screenshot helps with anything about the layout. Remove private project and branch names first.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the settings you changed, and whether it depends on the width of the panel.

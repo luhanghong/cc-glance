@@ -52,14 +52,33 @@ assets/brand/       the mark and its guide
 
 ## Conventions
 
-- GitHub flow: every change reaches `main` through a pull request.
+- GitHub flow: every change reaches `main` through a pull request, which lands
+  as a merge commit titled like the pull request. All its commits stay in the
+  history of `main`, so tidy the branch before review. The maintainer merges
+  their own pull requests once CI passes; nobody else could approve them.
 - Commit messages and pull request titles follow
   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and
-  branch names follow [Conventional Branch](https://conventionalbranch.org/).
+  branch names follow [Conventional Branch](https://conventionalbranch.org/):
+  `feature/`, `bugfix/`, `hotfix/`, `release/`, or `chore/`.
 - Repository files are English and ASCII only, except `README.md`,
   `CONTRIBUTING.md`, and their translations in `docs/i18n/<NAME>.<locale>.md`.
   Each translation changes in the same change set as its English file.
 - When a change makes a doc inaccurate, fix the doc in the same change set. That
   includes the images in `.github/assets/` when the line looks different.
-- A change users notice gets a line under Unreleased in `CHANGELOG.md`. The
-  version is in `.claude-plugin/plugin.json`; release tags are `vX.Y.Z`.
+- A change users notice gets a line under Unreleased in `CHANGELOG.md`.
+
+## Releases
+
+Versions follow Semantic Versioning. Renaming or removing a setting is a
+breaking change; before 1.0.0 it raises the minor version.
+
+1. In a pull request, set the version in `.claude-plugin/plugin.json`, rename
+   the Unreleased section of `CHANGELOG.md` to the version and date, and add a new
+   empty one. When a single pull request is released right after it lands, this
+   goes into that pull request.
+2. After it lands, tag its merge commit on `main` with an annotated tag `vX.Y.Z`
+   and push the tag.
+3. Publish a GitHub release from the tag with the section as its notes.
+
+A release tag never moves and is never deleted: fix a bad release with a new
+version.
