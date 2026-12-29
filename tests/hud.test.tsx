@@ -25,18 +25,19 @@ const BREAKDOWN = {
     { id: 'memory_files', name: 'Memory files', tokens: 1_300, kind: 'used' },
     { id: 'free_space', name: 'Free space', tokens: 429_000, kind: 'free' },
   ],
-  memoryFiles: [{ path: 'C:\\work\\demo\\src\\AGENTS.md', type: 'Project', tokens: 1_300 }],
+  memoryFiles: [{ path: '/work/demo/src/AGENTS.md', type: 'Project', tokens: 1_300 }],
   agents: [],
 } as unknown as SessionContextBreakdown
 const SCROLL = { offset: 0, bodyRows: 12 }
 const SURFACES = ['terminal', 'desktop', 'vscode', 'mobile'] as const
 
 /** `panes` holds the ids of the open panes, the shown one last. */
-function engine(on: On, panes: string[] = [], cwd = 'C:\\work\\demo\\docs') {
+function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs') {
   mock.clock(on, { now: NOW })
+  mock.store(on)
   on('command.register', () => ({ value: { command: 'cc-glance' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
-  on('session.root', () => ({ value: 'C:\\work\\demo\\src' }))
+  on('session.root', () => ({ value: '/work/demo/src' }))
   on('session.cwd', () => ({ value: cwd }))
   on('session.usage', (_, e) => ({
     value:
@@ -45,10 +46,12 @@ function engine(on: On, panes: string[] = [], cwd = 'C:\\work\\demo\\docs') {
         : USAGE,
   }))
   on('vcs.detect', (_, e) => {
-    const isOther = e.path.startsWith('C:\\work\\demo\\vendor\\other')
+    // Cut from the path as it came: Windows spells it with a drive and backslashes.
+    const root = /^.*?demo(?:[\\/]vendor[\\/]other)?/.exec(e.path)![0]
+    const isOther = root.endsWith('other')
     return {
       vcs: 'git',
-      root: isOther ? 'C:\\work\\demo\\vendor\\other' : 'C:\\work\\demo',
+      root,
       mainRoot: null,
       revision: '0123456789',
       branch: isOther ? 'topic' : 'main',
@@ -57,7 +60,7 @@ function engine(on: On, panes: string[] = [], cwd = 'C:\\work\\demo\\docs') {
     }
   })
   on('vcs.status', (_, e) =>
-    e.path === 'C:\\work\\demo'
+    e.path.endsWith('demo')
       ? { changes: [{ path: 'a.ts', state: 'modified' }], unpublished: 2 }
       : { unknown: 'not trusted' },
   )
@@ -241,7 +244,7 @@ test('the context view lists what fills the window', async ($, on) => {
 })
 
 test('a shell command in another repository shows both', async ($, on) => {
-  engine(on, [], 'C:\\work\\demo\\vendor\\other\\src')
+  engine(on, [], '/work/demo/vendor/other/src')
   await $.session.start({ cwd: '/', surface: 'vscode', isInteractive: true })
   const ui = await $.ui.mount({ ...band(140), surface: 'vscode' })
   const names = await ui.find({ type: 'Text', text: /^demo/ })
