@@ -5,8 +5,11 @@ import type { EngineInterface } from 'claude-code'
 // end of the Claude Code extension's style files. Nothing here runs unasked.
 const START = '/* cc-glance: hide its own label */'
 const END = '/* cc-glance: end */'
+const GROUP = '[aria-label="From the cc-glance plugin"]'
+// What follows the name has square top corners, which would cover the frame's.
 const RULE =
-  '[aria-label="From the cc-glance plugin"] [data-engine-mark]{display:none!important}'
+  `${GROUP} [data-engine-mark]{display:none!important}\n` +
+  `${GROUP}>[data-engine-mark]+*{border-radius:inherit!important}`
 const BLOCK = `\n${START}\n${RULE}\n${END}\n`
 
 /** The style files of the old and of the new look. */

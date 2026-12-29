@@ -6,6 +6,13 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-30
+
+### Fixed
+
+- The frame around the line keeps its top corners in VS Code when the plugin's
+  label is hidden.
+
 ## [0.1.1] - 2026-12-30
 
 ### Fixed
@@ -28,6 +35,7 @@ Notable changes to this project. The format follows
 - A setting, off by default, that hides the plugin's label in VS Code.
 - Rings or two bar styles, and a switch for each part of the line.
 
-[Unreleased]: https://github.com/luhanghong/cc-glance/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/luhanghong/cc-glance/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/luhanghong/cc-glance/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/luhanghong/cc-glance/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/luhanghong/cc-glance/releases/tag/v0.1.0
