@@ -9,13 +9,14 @@
 <p><b>One quiet line above the Claude Code prompt: project, branch, context, and plan limits</b></p>
 
 <p>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
-  <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white"></a>
-  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
-  <!-- Reserved badges: uncomment once the repository and its first release are public.
-  <a href="https://github.com/luhanghong/cc-glance/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/cc-glance"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/luhanghong/cc-glance"></a>
   <a href="https://github.com/luhanghong/cc-glance/actions/workflows/check.yml"><img alt="check" src="https://github.com/luhanghong/cc-glance/actions/workflows/check.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/luhanghong/cc-glance/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/luhanghong/cc-glance"></a>
+  <a href="#-quick-start"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white"></a>
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen"></a>
+  <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white"></a>
+  <!-- Reserved badge: uncomment after the first release.
+  <a href="https://github.com/luhanghong/cc-glance/releases"><img alt="Release" src="https://img.shields.io/github/v/release/luhanghong/cc-glance"></a>
   -->
 </p>
 
@@ -165,3 +166,13 @@ change rules.
 - **License**: [MIT](LICENSE)
 - **Code of Conduct**: [Contributor Covenant 3.0](CODE_OF_CONDUCT.md)
 - **Security**: report vulnerabilities privately per [SECURITY.md](SECURITY.md)
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#luhanghong/cc-glance&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=luhanghong/cc-glance&type=Date" width="600">
+  </picture>
+</a>
