@@ -8,8 +8,9 @@
 
 ## 参与方式
 
-- **报告 bug**：提一个 issue，写明 cc-glance 和 Claude Code 的版本、在哪里使用（VS Code、桌面版或终端）、操作系统、看到了什么，以及你期望的结果。排版问题请附上截图和面板宽度。
+- **报告 bug**：用 bug 表单提一个 issue。排版问题请附上截图和面板宽度。
 - **提出改动**：想在这一行里加新内容或新设置，请先提 issue，商定做法后再动手。
+- **提问**：用提问表单提一个 issue。
 - **提交 pull request**：代码、文档和翻译的修正可以直接提交。
 
 ## 开发环境
@@ -29,7 +30,7 @@ claude --plugin-dir .       # try it in a session
 
 1. Fork 仓库，从 `main` 创建一个短期分支，按 [Conventional Branch](https://conventionalbranch.org/) 命名，例如 `bugfix/narrow-panel`。
 2. 每个提交只做一件事，提交信息使用 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) 格式。
-3. 向 `main` 提交 pull request，标题使用同样的格式。
+3. 向 `main` 提交 pull request，标题使用同样的格式，它会成为 merge commit 的标题。你的提交会原样留在历史里，所以请在评审前把零碎的修补并入它们所修补的提交。
 4. CI 通过并经维护者批准后才会合并。互不相关的改动请拆成多个 pull request。
 
 ## 改动要求

@@ -11,12 +11,11 @@ never in a public issue.
 
 ## Ways to Contribute
 
-- **Report a bug**: open an issue with the versions of cc-glance and Claude
-  Code, where you use it (VS Code, desktop app, or terminal), your operating
-  system, what you saw, and what you expected. A screenshot and the width of the
-  panel help with anything about the layout.
+- **Report a bug**: open an issue with the bug form. A screenshot and the width
+  of the panel help with anything about the layout.
 - **Suggest a change**: open an issue first for anything new in the line or a
   new setting, so the approach is agreed before you write it.
+- **Ask a question**: open an issue with the question form.
 - **Send a pull request**: fixes to code, docs, and translations are welcome
   directly.
 
@@ -42,7 +41,9 @@ claude --plugin-dir .       # try it in a session
 2. Commit one logical change at a time, with a
    [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
    message.
-3. Open a pull request against `main`, with a title in the same format.
+3. Open a pull request against `main`. Give it a title in the same format: it
+   becomes the title of the merge commit. Your commits stay in the history as
+   they are, so fold fixups into the commits they fix before review.
 4. CI must pass and the maintainer must approve before it is merged. Split
    unrelated changes into separate pull requests.
 
