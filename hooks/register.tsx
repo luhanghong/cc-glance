@@ -106,7 +106,9 @@ async function saveUsage($: EngineInterface, measured: Measured) {
     .catch(() => undefined)
   const root = await $.session.root()
   const usage: Usage = {
-    hasAnswered: measured.context.tokens !== undefined,
+    // A resumed session knows its tokens at once, but its limits only after an
+    // answer. The prompt cache is absent until then.
+    hasAnswered: measured.promptCache !== undefined,
     model: breakdown?.model ?? null,
     tokens: breakdown?.totalTokens ?? measured.context.tokens ?? null,
     window: breakdown?.rawMaxTokens ?? measured.context.window,

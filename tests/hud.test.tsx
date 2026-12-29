@@ -32,7 +32,7 @@ const SCROLL = { offset: 0, bodyRows: 12 }
 const SURFACES = ['terminal', 'desktop', 'vscode', 'mobile'] as const
 
 /** `panes` holds the ids of the open panes, the shown one last. */
-function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs') {
+function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs', usage = USAGE) {
   mock.clock(on, { now: NOW })
   mock.store(on)
   on('command.register', () => ({ value: { command: 'cc-glance' } }))
@@ -42,8 +42,8 @@ function engine(on: On, panes: string[] = [], cwd = '/work/demo/docs') {
   on('session.usage', (_, e) => ({
     value:
       e.breakdown === 'summary'
-        ? { ...USAGE, context: { ...USAGE.context, breakdown: BREAKDOWN } }
-        : USAGE,
+        ? { ...usage, context: { ...usage.context, breakdown: BREAKDOWN } }
+        : usage,
   }))
   on('vcs.detect', (_, e) => {
     // Cut from the path as it came: Windows spells it with a drive and backslashes.
@@ -138,6 +138,17 @@ test('the line draws on every surface and each part toggles its own pane', async
     expect(await press('weekly')).toEqual([])
     await ui.unmount()
   }
+})
+
+test('a resumed session keeps the limits in place until its first answer', async ($, on) => {
+  engine(on, [], undefined, { ...USAGE, rateLimits: [] })
+  await $.session.start({ cwd: '/', surface: 'vscode', isInteractive: true })
+  const ui = await $.ui.mount({ ...band(140), surface: 'vscode' })
+  expect(await ui.find({ type: 'Text', text: /^34%$/ })).toBeDefined()
+  for (const key of ['open-five_hour', 'open-weekly']) {
+    expect(await ui.find({ key })).toBeDefined()
+  }
+  await ui.unmount()
 })
 
 for (const bars of ['rings', 'segments', 'dots']) {
