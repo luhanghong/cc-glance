@@ -1,0 +1,24 @@
+# Text files are LF in the repository and in every checkout; git detects
+# binary files by content. List only what that default gets wrong.
+* text=auto eol=lf
+
+# cmd.exe misreads scripts with LF line endings.
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Patches carry the line endings of the files they change.
+*.patch  -text
+*.diff   -text
+
+# Common binary formats, stated so that detection never has to guess.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.webp   binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.gz     binary
+*.woff   binary
+*.woff2  binary

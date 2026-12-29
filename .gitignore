@@ -1,0 +1,36 @@
+# Secrets. Commit an example file with placeholder values instead.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# Operating systems
+.DS_Store
+._*
+Thumbs.db
+[Dd]esktop.ini
+
+# Editors. Shared VS Code settings stay trackable.
+.idea/
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*~
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
