@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-30
+
 ### Added
 
 - A line above the prompt with the project, branch, context, and the 5-hour and
@@ -16,3 +18,6 @@ Notable changes to this project. The format follows
 - A link from the branch to its page on GitHub, outside the terminal.
 - A setting, off by default, that hides the plugin's label in VS Code.
 - Rings or two bar styles, and a switch for each part of the line.
+
+[Unreleased]: https://github.com/luhanghong/cc-glance/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/luhanghong/cc-glance/releases/tag/v0.1.0
