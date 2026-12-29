@@ -1,0 +1,74 @@
+{
+  "name": "cc-glance",
+  "version": "0.1.0",
+  "description": "One quiet line above the prompt: project, branch, context, and plan limits with their pace. It lights up only when something needs you.",
+  "author": {
+    "name": "Luhang Hong (Rohan)"
+  },
+  "homepage": "https://github.com/luhanghong/cc-glance",
+  "repository": "https://github.com/luhanghong/cc-glance",
+  "license": "MIT",
+  "keywords": [
+    "hud",
+    "usage",
+    "rate-limits",
+    "context",
+    "git"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "bars": {
+      "type": "string",
+      "title": "Style",
+      "description": "How usage is drawn",
+      "options": [
+        "rings",
+        "segments",
+        "dots"
+      ],
+      "default": "rings"
+    },
+    "project": {
+      "type": "boolean",
+      "title": "Project",
+      "description": "Show the project name",
+      "default": true
+    },
+    "branch": {
+      "type": "boolean",
+      "title": "Branch",
+      "description": "Show the git branch, with * for uncommitted changes",
+      "default": true
+    },
+    "unpushed": {
+      "type": "boolean",
+      "title": "Unpushed commits",
+      "description": "Show how many commits are not pushed yet, beside the branch",
+      "default": true
+    },
+    "context": {
+      "type": "boolean",
+      "title": "Context",
+      "description": "Show how much of the context window is used",
+      "default": true
+    },
+    "five_hour": {
+      "type": "boolean",
+      "title": "5-hour limit",
+      "description": "Show the 5-hour limit",
+      "default": true
+    },
+    "weekly": {
+      "type": "boolean",
+      "title": "Weekly limit",
+      "description": "Show the weekly limit",
+      "default": true
+    },
+    "resets": {
+      "type": "boolean",
+      "title": "Reset times",
+      "description": "Show the time until each limit resets",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "cc-glance",
+  "description": "A quiet, glanceable status line for Claude Code",
+  "owner": { "name": "Luhang Hong (Rohan)" },
+  "plugins": [
+    {
+      "name": "cc-glance",
+      "source": "./",
+      "description": "One quiet line above the prompt: project, branch, context, and plan limits with their pace."
+    }
+  ]
+}
