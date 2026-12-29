@@ -1,0 +1,17 @@
+name: Question
+description: Ask how to install or use cc-glance, or anything the other forms do not cover.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you want to do, and what you have tried or read so far.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Versions and where you use it
+      description: When they matter for the question.
+      placeholder: cc-glance 0.1.0, VS Code extension 2.1.358

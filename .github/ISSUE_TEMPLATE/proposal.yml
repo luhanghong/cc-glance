@@ -1,0 +1,23 @@
+name: Proposal
+description: Suggest something new on the line, a setting, or a change in how a part behaves.
+type: Feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you want to know at a glance, and when, or what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should happen instead. The line stays short, so say why it belongs there and not in a pane.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered, including what Claude Code already shows.
