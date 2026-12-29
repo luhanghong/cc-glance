@@ -212,6 +212,32 @@ test('the settings pane changes the settings', async ($, on) => {
   )
 })
 
+test('a setting is saved by the command line when /config has no row for it', async ($, on) => {
+  engine(on)
+  const runs: unknown[] = []
+  on('config.set', () => {
+    throw new Error('no /config row with key cc-glance.context')
+  })
+  on('settings.read', () => ({
+    value: { enabledPlugins: { 'other@cc-glance': true, 'cc-glance@market': true } },
+  }))
+  on('env.get', () => ({ value: '/bin/claude' }))
+  on('process.run', (_, e) => {
+    runs.push([e.argv, e.init?.stdin])
+    const whole = { isStdoutTruncated: false, isStderrTruncated: false }
+    return { value: { exitCode: 0, stdout: '', stderr: '', ...whole } }
+  })
+  const ui = await $.ui.mount({ ...pane, surface: 'vscode' })
+  await ui.press({ key: 'context' })
+  await ui.unmount()
+  expect(runs).toEqual([
+    [
+      ['/bin/claude', 'plugin', 'configure', 'cc-glance@market', '--values-stdin'],
+      '{"context":"false"}',
+    ],
+  ])
+})
+
 test('the limits draw on every surface', async ($, on) => {
   engine(on)
   await $.session.start({ cwd: '/', surface: 'vscode', isInteractive: true })

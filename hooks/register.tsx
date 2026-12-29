@@ -151,12 +151,33 @@ async function togglePane($: EngineInterface, id: Pane) {
   await (isShown ? $.ui.close({ id }) : openPane($, id))
 }
 
-// The same row as in /config. The plugin reloads with the new value.
+/** Saves a setting where /config does. The plugin reloads with the new value. */
 async function change($: EngineInterface, key: keyof Settings, value: string | boolean) {
   const { deny } = await $.config
     .set({ key: `cc-glance.${key}`, value })
+    .catch(() => configure($, key, value))
     .catch((error: unknown) => ({ deny: String(error) }))
   if (deny !== undefined) $.ui.toast(`Setting not changed: ${deny}`)
+}
+
+// Outside the terminal, /config has no rows for plugins until they are reloaded
+// once (Claude Code 2.1.358). The command line writes the same setting.
+async function configure(
+  $: EngineInterface,
+  key: keyof Settings,
+  value: string | boolean,
+): Promise<{ deny?: string }> {
+  const plugins = (await $.settings.read({ key: 'enabledPlugins' })) ?? {}
+  const id = Object.entries(plugins).find(
+    ([name, isEnabled]) => name.startsWith('cc-glance@') && isEnabled,
+  )?.[0]
+  if (id === undefined) return { deny: 'reload the plugins, then try again.' }
+  const claude = (await $.env.get('CLAUDE_CODE_EXECPATH')) ?? 'claude'
+  const { exitCode, stdout, stderr } = await $.process.run(
+    [claude, 'plugin', 'configure', id, '--values-stdin'],
+    { stdin: JSON.stringify({ [key]: String(value) }) },
+  )
+  return exitCode === 0 ? {} : { deny: (stderr || stdout).trim() }
 }
 
 /** Hides or shows the plugin's name in VS Code, as the setting says. */
