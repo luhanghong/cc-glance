@@ -6,6 +6,15 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
+### Fixed
+
+- The settings pane saves its changes in VS Code from the start. They were
+  refused until the plugins had been reloaded once.
+- The 5-hour and weekly limits stay in the line when a session is resumed, and
+  show as unknown until the first answer.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
@@ -19,5 +28,6 @@ Notable changes to this project. The format follows
 - A setting, off by default, that hides the plugin's label in VS Code.
 - Rings or two bar styles, and a switch for each part of the line.
 
-[Unreleased]: https://github.com/luhanghong/cc-glance/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/luhanghong/cc-glance/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/luhanghong/cc-glance/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/luhanghong/cc-glance/releases/tag/v0.1.0
