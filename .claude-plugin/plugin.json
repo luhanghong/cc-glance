@@ -1,6 +1,6 @@
 {
   "name": "cc-glance",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "One quiet line above the prompt: project, branch, context, and plan limits with their pace. It lights up only when something needs you.",
   "author": {
     "name": "Luhang Hong (Rohan)"
